@@ -1,0 +1,25 @@
+name: Validate locale changes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  locale-audit:
+    runs-on: ubuntu-24.04
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - name: Check out the proposed merge
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext php-cli
+      - name: Validate the changed locale files
+        run: python3 .github/scripts/check-locales.py "$BASE_SHA" HEAD

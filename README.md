@@ -22,14 +22,15 @@ pH7Builder Internationalization package. To add new languages to your social dat
 
 If you want to translate new languages, start with `global.pot` Gettext file. You can use software such as [Poedit](http://poedit.net/) to make the translation much easier.
 
-Then, don't forget to compile it in order to get `global.mo` file and upload it in "binary" format using an FTP client such as Filezilla or WinSCP.
+Run `msgfmt --check -o global.mo global.po` from the locale's `LC_MESSAGES/` directory and commit both files. Keep placeholders such as `%site_name%`, `%0%` and `%n%` intact, and preserve the source plural entries. Ask a fluent speaker to review new translations before submitting them.
 
 
 ## How to Install Those Languages?
 
-- Upload the `_protected/` folder to your protected pH7Builder's installation with a FTP client such as [FileZilla](https://filezilla-project.org/download.php?type=client) or [WinSCP](https://winscp.net/eng/download.php).
+1. Copy only the directory for the language you want, such as `_protected/app/langs/lo_LA/`, to the matching `app/langs/` directory in your protected pH7Builder installation. Transfer the `.mo` file in binary mode if you use FTP.
+2. If the pack includes distinct translated routes that you want to use, copy that language's XML file, such as `fr.xml`, into `app/configs/routes/`. Otherwise pH7Builder uses the default routes. Leave the core English language and route files in place.
 
-- *Optional:* Open *pH7CMSLangs.sql* file. Replace `ph7_` by your prefix set in "~/_protected/app/configs/config.ini" [database] prefix variable. Then, execute the file through phpMyAdmin.
+The legacy `pH7CMSLangs.sql` script changes database tables and adds records for several languages. Installing a locale directory does not require running that script.
 
 
 ## Troubleshooting
